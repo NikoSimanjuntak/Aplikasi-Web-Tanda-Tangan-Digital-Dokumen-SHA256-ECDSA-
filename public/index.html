@@ -1,8 +1,38 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meterai: tanda tangan digital</title>
-<style>body{margin:0;background:#eef1f6;color:#14284b;font:16px/1.55 "Segoe UI",system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}
-h1{font:700 2rem Georgia,serif;margin:0;color:#8a1f5c}section{background:#fff;border-top:3px solid #14284b;padding:16px 20px;margin-top:20px}
-label{display:block;margin:10px 0 4px;font-weight:600}input,select{max-width:100%;font:inherit}button{margin-top:12px;background:#14284b;color:#fff;border:0;padding:9px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.5}
-pre{background:#eef1f6;padding:10px;white-space:pre-wrap;word-break:break-all;font-size:.82rem}#status{font:700 1.2rem Georgia,serif;border:3px double;padding:12px;margin-top:14px}#status:empty{display:none}.ok{color:#11663f}.bad{color:#a8201a}</style></head><body><main>
+<style>body{margin:0;background:linear-gradient(160deg,#ede9fe,#e0f2fe 50%,#fce7f3) fixed;color:#1e1b4b;font:16px/1.55 "Segoe UI",system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}
+h1{text-align:center;font:700 2.4rem Georgia,serif;margin:0;color:#fff;background:linear-gradient(100deg,#6d28d9,#db2777,#c2410c);padding:18px 22px;border-radius:16px}
+section{--c:#6d28d9;background:#fff;border:2px solid var(--c);border-radius:14px;overflow:hidden;padding:0 20px 18px;margin-top:22px}
+section:nth-of-type(2){--c:#1d4ed8}section:nth-of-type(3){--c:#0f766e}section:nth-of-type(4){--c:#be185d}
+h2{margin:0 -20px 12px;padding:10px 20px;background:var(--c);color:#fff;font-size:1.2rem}
+label{display:block;margin:10px 0 4px;font-weight:600;color:var(--c)}input,select{max-width:100%;font:inherit}input:not([type=file]),select{border:2px solid var(--c);border-radius:8px;padding:6px 10px}
+input::file-selector-button{font:inherit;background:#f5f3ff;color:var(--c);border:1px solid var(--c);border-radius:8px;padding:5px 12px;margin-right:10px;cursor:pointer}
+button{margin-top:14px;background:var(--c);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 1rem "Segoe UI",system-ui,sans-serif;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default}
+pre{background:#1e1b4b;color:#a5f3fc;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-all;font-size:.82rem}
+#status{font:700 1.2rem Georgia,serif;border-radius:10px;border:2px solid;padding:14px;margin-top:14px}#status:empty{display:none}.ok{color:#14532d;background:#bbf7d0}.bad{color:#7f1d1d;background:#fecaca}.logo{display:block;width:180px;max-width:55%;margin:0 auto 10px}
+.logo *{transform-box:view-box;transform-origin:100px 100px}
+.ring{animation:spin 14s linear infinite}.ring2{animation:spin 9s linear infinite reverse}
+.draw{stroke-dasharray:420;animation:draw 2.2s ease-out both}
+.shackle{animation:lock 4s ease-in-out infinite}.scan{animation:scan 3s ease-in-out infinite}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes lock{0%,20%,100%{transform:translateY(-9px)}40%,85%{transform:translateY(0)}}
+@keyframes scan{0%,100%{transform:translateY(-48px)}50%{transform:translateY(48px)}}
+@keyframes pulse{from{transform:scale(.7);opacity:.8}to{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.logo *{animation:none!important}.pulse,.scan{display:none}}
+html{background:#0b1026}body{background:transparent;min-height:100vh}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at 20% 10%,#3b1d7a,#0b1026 55%,#062a3a)}
+main>p{color:#e0f2fe;text-align:center}section{box-shadow:0 0 24px -4px var(--c);background:rgba(255,255,255,.95)}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas><main>
+<svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Logo perisai keamanan siber">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<clipPath id="c"><path d="M100 40 150 58v40c0 32-22 52-50 64-28-12-50-32-50-64V58z"/></clipPath></defs>
+<circle class="pulse" cx="100" cy="100" r="78" fill="none" stroke="#db2777" stroke-width="3"/>
+<g class="ring" fill="none" stroke="#1d4ed8" stroke-width="3"><circle cx="100" cy="100" r="88" stroke-dasharray="40 14 6 14"/><circle cx="100" cy="12" r="6" fill="#c2410c" stroke="none"/><circle cx="100" cy="188" r="6" fill="#0f766e" stroke="none"/></g>
+<g class="ring2" fill="#6d28d9" font-family="monospace" font-size="11"><text x="96" y="27">1</text><text x="172" y="104">0</text><text x="96" y="182">1</text><text x="22" y="104">0</text></g>
+<path class="draw" d="M100 40 150 58v40c0 32-22 52-50 64-28-12-50-32-50-64V58z" fill="url(#g)" stroke="#22d3ee" stroke-width="4"/>
+<path class="shackle" d="M85 98V85a15 15 0 0 1 30 0v13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="76" y="96" width="48" height="36" rx="7" fill="#fff"/><circle cx="100" cy="110" r="6" fill="#6d28d9"/><path d="M97 112h6l2 12h-10z" fill="#6d28d9"/>
+<g clip-path="url(#c)"><rect class="scan" x="50" y="97" width="100" height="5" fill="#22d3ee" opacity=".75"/></g></svg>
 <h1>Meterai</h1><p>Tandatangani dan periksa dokumen dengan SHA-256 dan ECDSA P-256. Dokumen dan kunci privat tidak pernah meninggalkan peramban Anda.</p>
 <section><h2>Buat pasangan kunci</h2><label for="name">Nama pemilik</label><input id="name" maxlength="60"><br><button id="gen">Buat dan unduh kunci</button> <button id="pub" disabled>Publikasikan kunci publik</button></section>
 <section><h2>Tandatangani dokumen (Alice)</h2><label for="sdoc">Dokumen</label><input type="file" id="sdoc" accept=".pdf,.docx,.txt,image/*"><label for="priv">Kunci privat (.jwk)</label><input type="file" id="priv" accept=".jwk,.json"><label for="signer">Nama penandatangan</label><input id="signer" maxlength="60"><br><button id="sign">Tandatangani dokumen</button></section>

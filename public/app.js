@@ -43,3 +43,38 @@ on('verify', async () => {
     ...(v.valid ? { Penandatangan: sig.signer, 'Waktu (klaim penandatangan)': sig.timestamp } : {}) });
 });
 loadDir().catch(() => status('Direktori kunci tidak dapat dimuat.'));
+
+// Latar animasi: hujan heksadesimal dan jaringan simpul (hanya hiasan)
+{
+  const cv = $('bg'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, nodes, drops;
+  const resize = () => {
+    w = cv.width = innerWidth; h = cv.height = innerHeight;
+    nodes = Array.from({ length: Math.min(80, w / 16 | 0) }, () => ({ x: Math.random() * w, y: Math.random() * h, dx: Math.random() - .5, dy: Math.random() - .5 }));
+    drops = Array.from({ length: w / 28 | 0 }, (_, i) => ({ x: i * 28 + 8, y: Math.random() * h, v: 1 + Math.random() * 2 }));
+  };
+  const draw = () => {
+    g.clearRect(0, 0, w, h);
+    g.font = '14px monospace';
+    for (const d of drops) {
+      for (let i = 0; i < 8; i++) {
+        g.fillStyle = `rgba(52,211,153,${.55 - i * .065})`;
+        g.fillText('0123456789abcdef'[(d.x + i * 7 + (d.y / 16 | 0)) % 16 | 0], d.x, d.y - i * 16);
+      }
+      d.y = d.y > h + 130 ? 0 : d.y + d.v;
+    }
+    nodes.forEach((a, i) => {
+      a.x += a.dx; a.y += a.dy;
+      if (a.x < 0 || a.x > w) a.dx *= -1;
+      if (a.y < 0 || a.y > h) a.dy *= -1;
+      g.fillStyle = '#22d3ee'; g.beginPath(); g.arc(a.x, a.y, 2.5, 0, 7); g.fill();
+      for (const b of nodes.slice(i + 1)) {
+        const jarak = Math.hypot(a.x - b.x, a.y - b.y);
+        if (jarak < 130) { g.strokeStyle = `rgba(168,85,247,${1 - jarak / 130})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
+      }
+    });
+    if (!still) requestAnimationFrame(draw);
+  };
+  addEventListener('resize', () => { resize(); if (still) draw(); });
+  resize(); draw();
+}
