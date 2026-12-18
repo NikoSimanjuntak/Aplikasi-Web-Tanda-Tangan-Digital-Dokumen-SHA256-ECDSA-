@@ -10,8 +10,20 @@ const on = (id, fn) => $(id).onclick = async () => {
   if (id === 'verify') { status(''); log({ Status: 'Memeriksa' }); }
   try { await fn(); } catch (e) { if (id === 'verify') status('Gagal memeriksa: ' + e.message); else alert(e.message); } };
 const Q = k => `x=${k.x}\n  y=${k.y}`;
+const LS = 'ttd-keys';
+const local = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
+async function shared() {
+  for (const u of ['api/keys', 'keys.json']) {
+    try { const r = await fetch(u); if (r.ok) { const l = await r.json(); if (Array.isArray(l)) return l; } } catch {}
+  }
+  return [];
+}
+async function merged() {
+  const s = await shared(), seen = new Set(s.map(e => e.name.toLowerCase()));
+  return [...s, ...local().filter(e => !seen.has(e.name.toLowerCase()))];
+}
 async function loadDir() {
-  const list = await (await fetch('/api/keys')).json();
+  const list = await merged();
   const opts = await Promise.all(list.map(async e => new Option(`${e.name} (${(await C.fingerprint(e.publicKey)).slice(0, 16)})`, JSON.stringify(e.publicKey))));
   $('dir').replaceChildren(new Option('Pilih kunci publik', ''), ...opts);
 }
@@ -22,9 +34,18 @@ on('gen', async () => {
   log({ 'Kunci publik Q (Base64url)': Q(k.publicKey), 'Sidik jari Q (SHA-256)': await C.fingerprint(k.publicKey) });
 });
 on('pub', async () => {
-  const r = await fetch('/api/keys', { method: 'POST', body: JSON.stringify(last) });
-  if (!r.ok) throw new Error((await r.json()).error);
-  await loadDir(); alert('Kunci publik dipublikasikan.');
+  let r, srv = false; // server hanya ada saat lokal; di hosting statis balasannya bukan JSON
+  try { r = await fetch('api/keys', { method: 'POST', body: JSON.stringify(last) }); srv = (r.headers.get('content-type') || '').includes('application/json'); } catch {}
+  if (srv) {
+    if (!r.ok) throw new Error((await r.json()).error);
+    await loadDir(); alert('Kunci publik dipublikasikan.'); return;
+  }
+  const l = local(); // mode statis (GitHub Pages): tidak ada server
+  if ((await merged()).some(e => e.name.toLowerCase() === last.name.toLowerCase())) throw new Error('Nama sudah dipakai.');
+  l.push({ name: last.name, publicKey: last.publicKey, createdAt: new Date().toISOString() });
+  localStorage.setItem(LS, JSON.stringify(l));
+  save('keys.json', await merged()); await loadDir();
+  alert('Kunci publik tersimpan di peramban ini. Berkas keys.json terunduh: timpa public/keys.json lalu git push agar terlihat oleh semua orang.');
 });
 on('sign', async () => {
   const doc = file('sdoc', 'dokumen'), signer = $('signer').value.trim(); if (!signer) throw new Error('Isi nama penandatangan.');
