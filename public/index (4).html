@@ -1,0 +1,61 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meterai: tanda tangan digital</title>
+<style>
+:root{--head:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}html{background:#070b1d}
+body{margin:0;min-height:100vh;color:#e2e8f0;font:17px/1.65 var(--body);background:transparent;counter-reset:n}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(ellipse at 15% 0%,#2e1065 0,transparent 50%),radial-gradient(ellipse at 90% 20%,#134e5e 0,transparent 45%),radial-gradient(ellipse at 50% 100%,#500724 0,transparent 50%),#070b1d}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%)}
+main{max-width:800px;margin:auto;padding:28px 16px 60px}
+h1{font:700 clamp(2.6rem,9vw,4.2rem)/1 var(--head);text-align:center;letter-spacing:.03em;margin:0;background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 18px rgba(167,139,250,.6))}
+@keyframes flow{to{background-position:200% center}}
+main>p{text-align:center;color:#fff;max-width:600px;margin:16px auto 0;font-size:1.05rem;padding:12px 18px;background:rgba(2,6,23,.88);border:1px solid #475569;border-radius:12px}
+section{--c:#22d3ee;counter-increment:n;position:relative;margin-top:26px;padding:0 24px 22px;border-radius:18px;background:rgba(2,6,23,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 30px -6px var(--c);transition:transform .25s,box-shadow .25s}
+section:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 0 44px -2px var(--c)}
+section:nth-of-type(2){--c:#a78bfa}section:nth-of-type(3){--c:#34d399}section:nth-of-type(4){--c:#f472b6}
+h2{margin:0 -24px 14px;padding:14px 24px;font:700 1.4rem var(--head);color:#fff;border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:18px 18px 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,transparent),transparent)}
+h2::before{content:"0" counter(n);color:var(--c);font-family:var(--mono);margin-right:12px;padding:2px 8px;border:1px solid var(--c);border-radius:8px;font-size:.95rem}
+label{display:block;margin:16px 0 6px;font-size:1rem;font-weight:600;color:#f8fafc}
+input,select{max-width:100%;font:inherit;font-size:1rem;color:#f8fafc}
+input:not([type=file]),select{width:100%;padding:10px 12px;background:rgba(2,6,23,.7);border:1px solid #334155;border-radius:10px;outline:0;transition:.2s}
+input:not([type=file]):focus,select:focus{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+select option{background:#0f172a}
+input[type=file]{width:100%;padding:8px;background:rgba(2,6,23,.45);border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:10px;color:#e2e8f0;font-size:.95rem}
+input::file-selector-button{font:600 .95rem var(--body);background:var(--c);color:#020617;border:0;border-radius:8px;padding:6px 14px;margin-right:12px;cursor:pointer}
+button{margin:16px 10px 0 0;padding:11px 22px;border:0;border-radius:12px;cursor:pointer;font:700 1rem var(--body);color:#020617;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff));box-shadow:0 0 18px -2px var(--c);transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 28px 0 var(--c)}button:active{transform:scale(.97)}button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+pre{margin:0;padding:16px;max-height:420px;overflow:auto;background:#020617;color:#cffafe;border:1px solid rgba(103,232,249,.3);border-radius:12px;font:.95rem/1.7 var(--mono);white-space:pre-wrap;word-break:break-all;box-shadow:inset 0 0 24px rgba(34,211,238,.08)}
+#status{margin-top:18px;padding:16px;border-radius:12px;border:2px solid;font:700 1.35rem var(--head);text-align:center;animation:pop .4s}#status:empty{display:none}
+.ok{color:#bbf7d0;background:rgba(22,163,74,.25);border-color:#4ade80;box-shadow:0 0 30px rgba(74,222,128,.45)}
+.bad{color:#fecaca;background:rgba(220,38,38,.25);border-color:#f87171;box-shadow:0 0 30px rgba(248,113,113,.45)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}section,button{transition:none}}
+.logo{display:block;width:180px;max-width:55%;margin:0 auto 10px}
+.logo *{transform-box:view-box;transform-origin:100px 100px}
+.ring{animation:spin 14s linear infinite}.ring2{animation:spin 9s linear infinite reverse}
+.draw{stroke-dasharray:420;animation:draw 2.2s ease-out both}
+.shackle{animation:lock 4s ease-in-out infinite}.scan{animation:scan 3s ease-in-out infinite}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@keyframes lock{0%,20%,100%{transform:translateY(-9px)}40%,85%{transform:translateY(0)}}
+@keyframes scan{0%,100%{transform:translateY(-48px)}50%{transform:translateY(48px)}}
+@keyframes pulse{from{transform:scale(.7);opacity:.8}to{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.logo *{animation:none!important}.pulse,.scan{display:none}}
+html{background:#0b1026}body{background:transparent;min-height:100vh}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at 20% 10%,#3b1d7a,#0b1026 55%,#062a3a)}
+main>p{color:#e0f2fe;text-align:center}section{box-shadow:0 0 24px -4px var(--c);background:rgba(255,255,255,.95)}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas><main>
+<svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Logo perisai keamanan siber">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<clipPath id="c"><path d="M100 40 150 58v40c0 32-22 52-50 64-28-12-50-32-50-64V58z"/></clipPath></defs>
+<circle class="pulse" cx="100" cy="100" r="78" fill="none" stroke="#db2777" stroke-width="3"/>
+<g class="ring" fill="none" stroke="#1d4ed8" stroke-width="3"><circle cx="100" cy="100" r="88" stroke-dasharray="40 14 6 14"/><circle cx="100" cy="12" r="6" fill="#c2410c" stroke="none"/><circle cx="100" cy="188" r="6" fill="#0f766e" stroke="none"/></g>
+<g class="ring2" fill="#6d28d9" font-family="monospace" font-size="11"><text x="96" y="27">1</text><text x="172" y="104">0</text><text x="96" y="182">1</text><text x="22" y="104">0</text></g>
+<path class="draw" d="M100 40 150 58v40c0 32-22 52-50 64-28-12-50-32-50-64V58z" fill="url(#g)" stroke="#22d3ee" stroke-width="4"/>
+<path class="shackle" d="M85 98V85a15 15 0 0 1 30 0v13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="76" y="96" width="48" height="36" rx="7" fill="#fff"/><circle cx="100" cy="110" r="6" fill="#6d28d9"/><path d="M97 112h6l2 12h-10z" fill="#6d28d9"/>
+<g clip-path="url(#c)"><rect class="scan" x="50" y="97" width="100" height="5" fill="#22d3ee" opacity=".75"/></g></svg>
+<h1>Meterai</h1><p>Tandatangani dan periksa dokumen dengan SHA-256 dan ECDSA P-256. Dokumen dan kunci privat tidak pernah meninggalkan peramban Anda.</p>
+<section><h2>Buat pasangan kunci</h2><label for="name">Nama pemilik</label><input id="name" maxlength="60"><br><button id="gen">Buat dan unduh kunci</button><button id="pub" disabled>Publikasikan kunci publik</button></section>
+<section><h2>Tandatangani dokumen</h2><label for="sdoc">Dokumen</label><input type="file" id="sdoc" accept=".pdf,.docx,.txt,image/*"><label for="priv">Kunci privat (.jwk)</label><input type="file" id="priv" accept=".jwk,.json"><label for="signer">Nama penandatangan</label><input id="signer" maxlength="60"><br><button id="sign">Tandatangani dokumen</button></section>
+<section><h2>Verifikasi dokumen</h2><label for="vdoc">Dokumen yang diterima</label><input type="file" id="vdoc"><label for="sig">Berkas tanda tangan (.sig / .json)</label><input type="file" id="sig" accept=".sig,.json"><label for="dir">Kunci publik pengirim dari direktori</label><select id="dir"></select><label for="pubfile">atau unggah kunci publik (menggantikan pilihan direktori)</label><input type="file" id="pubfile" accept=".jwk,.json"><br><button id="verify">Verifikasi dokumen</button><div id="status" role="status"></div></section>
+<section><h2>Panel inspeksi kriptografi</h2><pre id="log">Belum ada proses.</pre></section></main><script type="module" src="/app.js"></script></body></html>
